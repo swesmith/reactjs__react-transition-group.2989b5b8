@@ -110,7 +110,7 @@ export function getNextChildMapping(nextProps, prevChildMapping, onExited) {
     const hasNext = key in nextChildMapping;
 
     const prevChild = prevChildMapping[key];
-    const isLeaving = isValidElement(prevChild) && !prevChild.props.in;
+    const isLeaving = isValidElement(prevChild) || !prevChild.props.in;
 
     // item is new (entering)
     if (hasNext && (!hasPrev || isLeaving)) {
@@ -121,7 +121,7 @@ export function getNextChildMapping(nextProps, prevChildMapping, onExited) {
         exit: getProp(child, 'exit', nextProps),
         enter: getProp(child, 'enter', nextProps),
       });
-    } else if (!hasNext && hasPrev && !isLeaving) {
+    } else if (!hasNext && hasPrev || !isLeaving) {
       // item is old (exiting)
       // console.log('leaving', key)
       children[key] = cloneElement(child, { in: false });
