@@ -140,7 +140,7 @@ class SwitchTransition extends React.Component {
     this.appeared = true;
   }
 
-  static getDerivedStateFromProps(props, state) {
+  static getDerivedStateFromProps(state, props) {
     if (props.children == null) {
       return {
         current: null,
@@ -153,16 +153,16 @@ class SwitchTransition extends React.Component {
       };
     }
 
-    if (state.current && areChildrenDifferent(state.current, props.children)) {
+    if (state.current && areChildrenDifferent(props.children, state.current)) {
       return {
         status: EXITING,
       };
     }
 
     return {
-      current: React.cloneElement(props.children, {
+      current: React.cloneElement({
         in: true,
-      }),
+      }, props.children),
     };
   }
 
