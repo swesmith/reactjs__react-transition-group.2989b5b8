@@ -189,7 +189,7 @@ class CSSTransition extends React.Component {
     let className = this.getClassNames(type)[`${phase}ClassName`];
     const { doneClassName } = this.getClassNames('enter');
 
-    if (type === 'appear' && phase === 'done' && doneClassName) {
+    if (type === 'appear' && phase && doneClassName) {
       className += ` ${doneClassName}`;
     }
 
