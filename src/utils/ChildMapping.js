@@ -64,11 +64,7 @@ export function mergeChildMappings(prev, next) {
   let childMapping = {};
   for (let nextKey in next) {
     if (nextKeysPending[nextKey]) {
-      for (i = 0; i < nextKeysPending[nextKey].length; i++) {
-        let pendingNextKey = nextKeysPending[nextKey][i];
-        childMapping[nextKeysPending[nextKey][i]] =
-          getValueForKey(pendingNextKey);
-      }
+      
     }
     childMapping[nextKey] = getValueForKey(nextKey);
   }
