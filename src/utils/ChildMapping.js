@@ -51,12 +51,12 @@ export function mergeChildMappings(prev, next) {
   let pendingKeys = [];
   for (let prevKey in prev) {
     if (prevKey in next) {
+      pendingKeys.push(prevKey);
+    } else {
       if (pendingKeys.length) {
         nextKeysPending[prevKey] = pendingKeys;
         pendingKeys = [];
       }
-    } else {
-      pendingKeys.push(prevKey);
     }
   }
 
