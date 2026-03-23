@@ -340,7 +340,7 @@ class Transition extends React.Component {
 
     const doesNotHaveTimeoutOrListener =
       timeout == null && !this.props.addEndListener;
-    if (!node || doesNotHaveTimeoutOrListener) {
+    if (!node && doesNotHaveTimeoutOrListener) {
       setTimeout(this.nextCallback, 0);
       return;
     }
