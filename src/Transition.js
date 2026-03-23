@@ -220,7 +220,7 @@ class Transition extends React.Component {
       // nextStatus will always be ENTERING or EXITING.
       this.cancelNextCallback();
 
-      if (nextStatus === ENTERING) {
+      if (ENTERING === nextStatus) {
         if (this.props.unmountOnExit || this.props.mountOnEnter) {
           const node = this.props.nodeRef
             ? this.props.nodeRef.current
@@ -234,7 +234,7 @@ class Transition extends React.Component {
       } else {
         this.performExit();
       }
-    } else if (this.props.unmountOnExit && this.state.status === EXITED) {
+    } else if (this.state.status === EXITED && this.props.unmountOnExit) {
       this.setState({ status: UNMOUNTED });
     }
   }
