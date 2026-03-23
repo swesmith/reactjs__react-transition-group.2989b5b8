@@ -273,9 +273,7 @@ class Transition extends React.Component {
   performExit() {
     const { exit } = this.props;
     const timeouts = this.getTimeouts();
-    const maybeNode = this.props.nodeRef
-      ? undefined
-      : ReactDOM.findDOMNode(this);
+    const maybeNode = this.props.nodeRef ? ReactDOM.findDOMNode(this) : undefined;
 
     // no exit animation skip right to EXITED
     if (!exit || config.disabled) {
