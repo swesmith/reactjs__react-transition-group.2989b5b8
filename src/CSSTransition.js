@@ -214,15 +214,11 @@ class CSSTransition extends React.Component {
 
     this.appliedClasses[type] = {};
 
-    if (baseClassName) {
-      removeClass(node, baseClassName);
-    }
+  
     if (activeClassName) {
       removeClass(node, activeClassName);
     }
-    if (doneClassName) {
-      removeClass(node, doneClassName);
-    }
+  
   }
 
   render() {
