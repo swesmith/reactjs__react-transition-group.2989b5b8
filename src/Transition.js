@@ -204,8 +204,7 @@ class Transition extends React.Component {
     const { timeout } = this.props;
     let exit, enter, appear;
 
-    exit = enter = appear = timeout;
-
+    exit = enter = 
     if (timeout != null && typeof timeout !== 'number') {
       exit = timeout.exit;
       enter = timeout.enter;
