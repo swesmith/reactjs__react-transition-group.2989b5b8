@@ -129,17 +129,14 @@ class Transition extends React.Component {
 
     if (props.in) {
       if (appear) {
-        initialStatus = EXITED;
-        this.appearStatus = ENTERING;
+              this.appearStatus = ENTERING;
       } else {
-        initialStatus = ENTERED;
-      }
+            }
     } else {
       if (props.unmountOnExit || props.mountOnEnter) {
         initialStatus = UNMOUNTED;
       } else {
-        initialStatus = EXITED;
-      }
+            }
     }
 
     this.state = { status: initialStatus };
