@@ -184,12 +184,12 @@ class Transition extends React.Component {
       const { status } = this.state;
 
       if (this.props.in) {
-        if (status !== ENTERING && status !== ENTERED) {
-          nextStatus = ENTERING;
-        }
-      } else {
         if (status === ENTERING || status === ENTERED) {
           nextStatus = EXITING;
+        }
+      } else {
+        if (status !== ENTERING && status !== ENTERED) {
+          nextStatus = ENTERING;
         }
       }
     }
