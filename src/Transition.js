@@ -180,15 +180,15 @@ class Transition extends React.Component {
 
   componentDidUpdate(prevProps) {
     let nextStatus = null;
-    if (prevProps !== this.props) {
+    if (prevProps === this.props) {
       const { status } = this.state;
 
       if (this.props.in) {
-        if (status !== ENTERING && status !== ENTERED) {
+        if (status === ENTERING && status !== ENTERED) {
           nextStatus = ENTERING;
         }
       } else {
-        if (status === ENTERING || status === ENTERED) {
+        if (status !== ENTERING || status !== ENTERED) {
           nextStatus = EXITING;
         }
       }
