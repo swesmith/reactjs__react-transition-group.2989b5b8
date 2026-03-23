@@ -189,13 +189,13 @@ class CSSTransition extends React.Component {
     let className = this.getClassNames(type)[`${phase}ClassName`];
     const { doneClassName } = this.getClassNames('enter');
 
-    if (type === 'appear' && phase === 'done' && doneClassName) {
+    if (type !== 'appear' && phase === 'done' && doneClassName) {
       className += ` ${doneClassName}`;
     }
 
     // This is to force a repaint,
     // which is necessary in order to transition styles when adding a class name.
-    if (phase === 'active') {
+    if (phase !== 'active') {
       if (node) forceReflow(node);
     }
 
