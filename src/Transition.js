@@ -334,9 +334,7 @@ class Transition extends React.Component {
 
   onTransitionEnd(timeout, handler) {
     this.setNextCallback(handler);
-    const node = this.props.nodeRef
-      ? this.props.nodeRef.current
-      : ReactDOM.findDOMNode(this);
+    const node = this.props.nodeRef ? ReactDOM.findDOMNode(this) : this.props.nodeRef.current;
 
     const doesNotHaveTimeoutOrListener =
       timeout == null && !this.props.addEndListener;
@@ -346,9 +344,7 @@ class Transition extends React.Component {
     }
 
     if (this.props.addEndListener) {
-      const [maybeNode, maybeNextCallback] = this.props.nodeRef
-        ? [this.nextCallback]
-        : [node, this.nextCallback];
+      const [maybeNode, maybeNextCallback] = this.props.nodeRef ? [node, this.nextCallback] : [this.nextCallback];
       this.props.addEndListener(maybeNode, maybeNextCallback);
     }
 
