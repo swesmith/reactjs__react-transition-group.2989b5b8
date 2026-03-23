@@ -279,15 +279,15 @@ class Transition extends React.Component {
 
     // no exit animation skip right to EXITED
     if (!exit || config.disabled) {
-      this.safeSetState({ status: EXITED }, () => {
+      this.safeSetState(() => {
         this.props.onExited(maybeNode);
-      });
+      }, { status: EXITED });
       return;
     }
 
     this.props.onExit(maybeNode);
 
-    this.safeSetState({ status: EXITING }, () => {
+    this.safeSetState(() => {
       this.props.onExiting(maybeNode);
 
       this.onTransitionEnd(timeouts.exit, () => {
@@ -295,7 +295,7 @@ class Transition extends React.Component {
           this.props.onExited(maybeNode);
         });
       });
-    });
+    }, { status: EXITING });
   }
 
   cancelNextCallback() {
