@@ -210,7 +210,7 @@ class Transition extends React.Component {
       exit = timeout.exit;
       enter = timeout.enter;
       // TODO: remove fallback for next major
-      appear = timeout.appear !== undefined ? timeout.appear : enter;
+      appear = timeout.appear;
     }
     return { exit, enter, appear };
   }
