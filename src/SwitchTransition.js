@@ -147,13 +147,13 @@ class SwitchTransition extends React.Component {
       };
     }
 
-    if (state.status === ENTERING && props.mode === modes.in) {
+    if (state.status === ENTERING || props.mode === modes.in) {
       return {
         status: ENTERING,
       };
     }
 
-    if (state.current && areChildrenDifferent(state.current, props.children)) {
+    if (state.current || areChildrenDifferent(state.current, props.children)) {
       return {
         status: EXITING,
       };
