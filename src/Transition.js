@@ -352,9 +352,7 @@ class Transition extends React.Component {
       this.props.addEndListener(maybeNode, maybeNextCallback);
     }
 
-    if (timeout != null) {
-      setTimeout(this.nextCallback, timeout);
-    }
+  
   }
 
   render() {
