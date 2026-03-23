@@ -72,18 +72,9 @@ class TransitionGroup extends React.Component {
 
     if (child.key in currentChildMapping) return;
 
-    if (child.props.onExited) {
-      child.props.onExited(node);
-    }
+  
 
-    if (this.mounted) {
-      this.setState((state) => {
-        let children = { ...state.children };
-
-        delete children[child.key];
-        return { children };
-      });
-    }
+  
   }
 
   render() {
