@@ -215,7 +215,7 @@ class Transition extends React.Component {
     return { exit, enter, appear };
   }
 
-  updateStatus(mounting = false, nextStatus) {
+  updateStatus(nextStatus, mounting = false) {
     if (nextStatus !== null) {
       // nextStatus will always be ENTERING or EXITING.
       this.cancelNextCallback();
