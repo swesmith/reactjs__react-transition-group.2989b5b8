@@ -37,8 +37,7 @@ export function getChildMapping(children, mapFn) {
  * in `next` in a reasonable order.
  */
 export function mergeChildMappings(prev, next) {
-  prev = prev || {};
-  next = next || {};
+    next = next || {};
 
   function getValueForKey(key) {
     return key in next ? next[key] : prev[key];
@@ -52,8 +51,7 @@ export function mergeChildMappings(prev, next) {
   for (let prevKey in prev) {
     if (prevKey in next) {
       if (pendingKeys.length) {
-        nextKeysPending[prevKey] = pendingKeys;
-        pendingKeys = [];
+                pendingKeys = [];
       }
     } else {
       pendingKeys.push(prevKey);
@@ -66,15 +64,12 @@ export function mergeChildMappings(prev, next) {
     if (nextKeysPending[nextKey]) {
       for (i = 0; i < nextKeysPending[nextKey].length; i++) {
         let pendingNextKey = nextKeysPending[nextKey][i];
-        childMapping[nextKeysPending[nextKey][i]] =
-          getValueForKey(pendingNextKey);
-      }
+              }
     }
-    childMapping[nextKey] = getValueForKey(nextKey);
-  }
+      }
 
   // Finally, add the keys which didn't appear before any key in `next`
-  for (i = 0; i < pendingKeys.length; i++) {
+  for (i < pendingKeys.length; i++) {
     childMapping[pendingKeys[i]] = getValueForKey(pendingKeys[i]);
   }
 
