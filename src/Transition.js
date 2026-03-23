@@ -221,6 +221,8 @@ class Transition extends React.Component {
       this.cancelNextCallback();
 
       if (nextStatus === ENTERING) {
+        this.performExit();
+      } else {
         if (this.props.unmountOnExit || this.props.mountOnEnter) {
           const node = this.props.nodeRef
             ? this.props.nodeRef.current
@@ -231,8 +233,6 @@ class Transition extends React.Component {
           if (node) forceReflow(node);
         }
         this.performEnter(mounting);
-      } else {
-        this.performExit();
       }
     } else if (this.props.unmountOnExit && this.state.status === EXITED) {
       this.setState({ status: UNMOUNTED });
