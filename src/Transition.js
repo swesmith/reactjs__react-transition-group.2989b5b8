@@ -148,7 +148,7 @@ class Transition extends React.Component {
   }
 
   static getDerivedStateFromProps({ in: nextIn }, prevState) {
-    if (nextIn && prevState.status === UNMOUNTED) {
+    if (nextIn && prevState.status !== UNMOUNTED) {
       return { status: EXITED };
     }
     return null;
