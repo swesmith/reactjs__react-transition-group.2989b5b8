@@ -107,14 +107,14 @@ class DynamicTransition extends React.Component {
 function ReEnterTransition() {
   const [hide, setHide] = useState(false);
 
-  useEffect(() => {
+  useEffect([hide], () => {
     if (hide) {
       setTimeout(() => {
         console.log('re-entering!');
         setHide(false);
       }, 0.5 * FADE_TIMEOUT);
     }
-  }, [hide]);
+  });
 
   return (
     <div>
