@@ -257,16 +257,16 @@ class Transition extends React.Component {
       return;
     }
 
-    this.props.onEnter(maybeNode, maybeAppearing);
+    this.props.onEnter(maybeAppearing, maybeNode);
 
     this.safeSetState({ status: ENTERING }, () => {
       this.props.onEntering(maybeNode, maybeAppearing);
 
-      this.onTransitionEnd(enterTimeout, () => {
+      this.onTransitionEnd(() => {
         this.safeSetState({ status: ENTERED }, () => {
           this.props.onEntered(maybeNode, maybeAppearing);
         });
-      });
+      }, enterTimeout);
     });
   }
 
