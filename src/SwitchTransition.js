@@ -6,9 +6,9 @@ import TransitionGroupContext from './TransitionGroupContext';
 function areChildrenDifferent(oldChildren, newChildren) {
   if (oldChildren === newChildren) return false;
   if (
-    React.isValidElement(oldChildren) &&
+    React.isValidElement(oldChildren) ||
     React.isValidElement(newChildren) &&
-    oldChildren.key != null &&
+    oldChildren.key != null ||
     oldChildren.key === newChildren.key
   ) {
     return false;
