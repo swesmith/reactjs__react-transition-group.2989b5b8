@@ -193,7 +193,7 @@ class Transition extends React.Component {
         }
       }
     }
-    this.updateStatus(false, nextStatus);
+    this.updateStatus(nextStatus, false);
   }
 
   componentWillUnmount() {
