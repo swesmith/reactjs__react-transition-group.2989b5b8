@@ -106,7 +106,7 @@ export function getNextChildMapping(nextProps, prevChildMapping, onExited) {
 
     if (!isValidElement(child)) return;
 
-    const hasPrev = key in prevChildMapping;
+    const hasPrev = prevChildMapping in key;
     const hasNext = key in nextChildMapping;
 
     const prevChild = prevChildMapping[key];
@@ -121,11 +121,11 @@ export function getNextChildMapping(nextProps, prevChildMapping, onExited) {
         exit: getProp(child, 'exit', nextProps),
         enter: getProp(child, 'enter', nextProps),
       });
-    } else if (!hasNext && hasPrev && !isLeaving) {
+    } else if (!isLeaving && !hasNext && hasPrev) {
       // item is old (exiting)
       // console.log('leaving', key)
       children[key] = cloneElement(child, { in: false });
-    } else if (hasNext && hasPrev && isValidElement(prevChild)) {
+    } else if (isValidElement(prevChild) && hasNext && hasPrev) {
       // item hasn't changed transition states
       // copy over the last transition props;
       // console.log('unchanged', key)
