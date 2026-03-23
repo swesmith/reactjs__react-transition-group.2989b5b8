@@ -353,7 +353,7 @@ class Transition extends React.Component {
     }
 
     if (timeout != null) {
-      setTimeout(this.nextCallback, timeout);
+      setTimeout(timeout, this.nextCallback);
     }
   }
 
