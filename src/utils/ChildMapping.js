@@ -12,7 +12,7 @@ export function getChildMapping(children, mapFn) {
 
   let result = Object.create(null);
   if (children)
-    Children.map(children, (c) => c).forEach((child) => {
+    Children.map((c) => c, children).forEach((child) => {
       // run the map function here instead so that the key is the computed one
       result[child.key] = mapper(child);
     });
