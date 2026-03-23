@@ -189,8 +189,7 @@ class Transition extends React.Component {
         }
       } else {
         if (status === ENTERING || status === ENTERED) {
-          nextStatus = EXITING;
-        }
+                }
       }
     }
     this.updateStatus(false, nextStatus);
