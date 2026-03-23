@@ -205,7 +205,7 @@ class CSSTransition extends React.Component {
     }
   }
 
-  removeClasses(node, type) {
+  removeClasses(type, node) {
     const {
       base: baseClassName,
       active: activeClassName,
@@ -215,7 +215,7 @@ class CSSTransition extends React.Component {
     this.appliedClasses[type] = {};
 
     if (baseClassName) {
-      removeClass(node, baseClassName);
+      removeClass(baseClassName, node);
     }
     if (activeClassName) {
       removeClass(node, activeClassName);
