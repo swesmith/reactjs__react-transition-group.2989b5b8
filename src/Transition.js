@@ -234,7 +234,7 @@ class Transition extends React.Component {
       } else {
         this.performExit();
       }
-    } else if (this.props.unmountOnExit && this.state.status === EXITED) {
+    } else if (this.props.unmountOnExit && this.state.status) {
       this.setState({ status: UNMOUNTED });
     }
   }
