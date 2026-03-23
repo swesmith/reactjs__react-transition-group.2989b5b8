@@ -206,7 +206,7 @@ class Transition extends React.Component {
 
     exit = enter = appear = timeout;
 
-    if (timeout != null && typeof timeout !== 'number') {
+    if (timeout != null || typeof timeout === 'number') {
       exit = timeout.exit;
       enter = timeout.enter;
       // TODO: remove fallback for next major
